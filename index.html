@@ -94,63 +94,56 @@
       <dl id="ingredients" class="ingredient-list"></dl>
       <p class="note">Yeast amounts are adjusted for the selected yeast type. Oven choice is saved for your plan; recipe amounts are unchanged.</p>
     </section>
-    <section class="card" id="recipe-builder">
-      <h2>Add Recipe</h2>
+    <section id="recipe-info" class="card" hidden>
+
+      <h2>Recipe Details</h2>
     
-      <label>
-        Recipe Name
-        <input type="text" id="new-name">
-      </label>
+      <h3 id="recipe-name"></h3>
     
-      <label>
-        Style
-        <input type="text" id="new-style">
-      </label>
+      <p id="recipe-description"></p>
     
-      <label>
-        Description
-        <textarea id="new-description"></textarea>
-      </label>
+      <div class="recipe-stats">
     
-      <label>
-        Hydration %
-        <input type="number" id="new-hydration">
-      </label>
+        <div>
+          <strong>Style</strong>
+          <span id="recipe-style"></span>
+        </div>
     
-      <label>
-        Salt %
-        <input type="number" id="new-salt">
-      </label>
+        <div>
+          <strong>Hydration</strong>
+          <span id="recipe-hydration"></span>
+        </div>
     
-      <label>
-        Oil %
-        <input type="number" id="new-oil">
-      </label>
+        <div>
+          <strong>Fermentation</strong>
+          <span id="recipe-fermentation"></span>
+        </div>
     
-      <label>
-        Sugar %
-        <input type="number" id="new-sugar">
-      </label>
+        <div>
+          <strong>Best For</strong>
+          <span id="recipe-best-for"></span>
+        </div>
     
-      <label>
-        Instant Yeast %
-        <input type="number" id="new-yeast">
-      </label>
+        <div>
+          <strong>Source</strong>
+          <span id="recipe-source"></span>
+        </div>
     
-      <label>
-        Instructions
-        <textarea
-          id="new-instructions"
-          rows="8"
-          placeholder="One instruction per line">
-        </textarea>
-      </label>
+      </div>
     
-      <button id="generateRecipe">
-        Generate Recipe JSON
-      </button>
-    </section>
+      <p>
+        <a
+          id="recipe-source-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden>
+          View Original Recipe
+        </a>
+      </p>
     
+  </section>
+        
 
     <footer>Made for better pizza nights.</footer>
   </main>
