@@ -13,27 +13,33 @@
     <header class="page-header">
       <p class="eyebrow">Your next great pizza</p>
       <h1>Pizza Planner</h1>
-      <p class="intro">Choose a dough, set your batch size, and get your ingredient weights.</p>
+      <p class="intro">
+        Choose a dough, set your batch size, and get your ingredient weights.
+      </p>
     </header>
 
     <section class="card" aria-labelledby="planner-heading">
       <h2 id="planner-heading">Plan your dough</h2>
+
       <form id="planner-form">
         <div class="fields">
-          <label for="recipe">Recipe
+          <label for="recipe">
+            Recipe
             <select id="recipe" name="recipe" required>
               <option value="">Loading recipes…</option>
             </select>
           </label>
 
-          <label for="oven">Oven
+          <label for="oven">
+            Oven
             <select id="oven" name="oven">
               <option value="home">Home Oven</option>
               <option value="pizza">Pizza Oven</option>
             </select>
           </label>
 
-          <label for="size">Dough ball size
+          <label for="size">
+            Dough ball size
             <select id="size" name="size">
               <option value="12">12 inch</option>
               <option value="14">14 inch</option>
@@ -41,12 +47,23 @@
             </select>
           </label>
 
-          <label for="quantity">Quantity
-            <input id="quantity" name="quantity" type="number" min="1" max="20" step="1" value="1" required>
+          <label for="quantity">
+            Quantity
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              min="1"
+              max="20"
+              step="1"
+              value="1"
+              required
+            >
             <span class="hint">1–20 dough balls</span>
           </label>
 
-          <label for="yeast-type">Yeast type
+          <label for="yeast-type">
+            Yeast type
             <select id="yeast-type" name="yeastType">
               <option value="instant">Instant</option>
               <option value="active-dry">Active Dry</option>
@@ -55,95 +72,75 @@
           </label>
         </div>
       </form>
-      <p id="status" class="status" role="status" aria-live="polite">Loading recipes…</p>
-    </section>
-    <section id="recipe-info" class="card" hidden>
-      <div class="recipe-info-grid">
-        <div>
-          <h3 id="recipe-name"></h3>
-          <p id="recipe-description"></p>
-        </div>
-        <div class="recipe-stats">
-          <div>
-            <strong>Style</strong>
-            <span id="recipe-style"></span>
-          </div>
-          <div>
-            <strong>Hydration</strong>
-            <span id="recipe-hydration"></span>
-          </div>
-          <div>
-            <strong>Fermentation</strong>
-            <span id="recipe-fermentation"></span>
-          </div>
-          <div>
-            <strong>Best For</strong>
-            <span id="recipe-best-for"></span>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="results" class="card results" aria-labelledby="results-heading" hidden>
-      <div class="results-header">
-        <div>
-          <p class="eyebrow">Your batch</p>
-          <h2 id="results-heading">Ingredients</h2>
-        </div>
-        <span id="batch-summary" class="batch-summary"></span>
-      </div>
-      <dl id="ingredients" class="ingredient-list"></dl>
-      <p class="note">Yeast amounts are adjusted for the selected yeast type. Oven choice is saved for your plan; recipe amounts are unchanged.</p>
-    </section>
-    <section id="recipe-info" class="card" hidden>
 
+      <p id="status" class="status" role="status" aria-live="polite">
+        Loading recipes…
+      </p>
+    </section>
+
+    <section id="recipe-info" class="card" hidden>
       <h2>Recipe Details</h2>
-    
+
       <h3 id="recipe-name"></h3>
-    
       <p id="recipe-description"></p>
-    
-      <div class="recipe-stats">
-    
+
+      <dl class="recipe-stats">
         <div>
-          <strong>Style</strong>
-          <span id="recipe-style"></span>
+          <dt>Style</dt>
+          <dd id="recipe-style"></dd>
         </div>
-    
+
         <div>
-          <strong>Hydration</strong>
-          <span id="recipe-hydration"></span>
+          <dt>Hydration</dt>
+          <dd id="recipe-hydration"></dd>
         </div>
-    
+
         <div>
-          <strong>Fermentation</strong>
-          <span id="recipe-fermentation"></span>
+          <dt>Fermentation</dt>
+          <dd id="recipe-fermentation"></dd>
         </div>
-    
+
         <div>
-          <strong>Best For</strong>
-          <span id="recipe-best-for"></span>
+          <dt>Best For</dt>
+          <dd id="recipe-best-for"></dd>
         </div>
-    
+
         <div>
-          <strong>Source</strong>
-          <span id="recipe-source"></span>
+          <dt>Source</dt>
+          <dd id="recipe-source"></dd>
         </div>
-    
-      </div>
-    
+      </dl>
+
       <p>
         <a
           id="recipe-source-link"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
-          hidden>
+          hidden
+        >
           View Original Recipe
         </a>
       </p>
-    
-  </section>
-        
+    </section>
+
+    <section id="results" class="card results" aria-labelledby="results-heading" hidden>
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">Your batch</p>
+          <h2 id="results-heading">Ingredients</h2>
+        </div>
+
+        <span id="batch-summary" class="batch-summary"></span>
+      </div>
+
+      <dl id="ingredients" class="ingredient-list"></dl>
+
+      <p class="note">
+        Yeast amounts are adjusted for the selected yeast type.
+        Oven choice is saved for your plan; recipe amounts are unchanged.
+      </p>
+    </section>
 
     <footer>Made for better pizza nights.</footer>
   </main>
