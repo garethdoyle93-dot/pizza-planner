@@ -3,6 +3,9 @@
     "id": "dave_goto",
     "name": "Dave Go-To Dough",
     "style": "New York",
+    "sourceName": "Dave's Pizza Oven",
+    "sourceType": "YouTube",
+    "sourceUrl": "https://www.youtube.com/shorts/grqt6RXi-kc",
     "description": "Balanced NY-style dough with excellent browning and chew.",
     "hydration": 64.9,
     "salt": 2.5,
@@ -11,6 +14,12 @@
     "instantYeast": 0.06,
     "recommendedFermentation": "24-48 hours",
     "bestFor": "Home Oven and Pizza Oven",
+    "instructions": [
+      "Mix ingredients.",
+      "Cold ferment 24-48 hours.",
+      "Ball dough.",
+      "Bake at high temperature."
+    ],
     "ballWeights": {
       "12": 320,
       "14": 390,
@@ -21,7 +30,10 @@
     "id": "adam_gluten_free",
     "name": "Adam Gluten Free",
     "style": "Gluten Free",
-    "description": "High-hydration gluten-free dough based on Adam Atkins' Gozney recipe.",
+    "sourceName": "Peddling Pizza",
+    "sourceType": "YouTube",
+    "sourceUrl": "",
+    "description": "High hydration gluten-free dough based on Adam Atkins' recipe.",
     "hydration": 75,
     "salt": 3,
     "sugar": 0,
@@ -29,28 +41,16 @@
     "instantYeast": 0.33,
     "recommendedFermentation": "24 hours",
     "bestFor": "Pizza Oven",
+    "instructions": [
+      "Mix ingredients.",
+      "Ball dough.",
+      "Cold ferment.",
+      "Bake."
+    ],
     "ballWeights": {
       "12": 280,
       "14": 350,
       "16": 450
-    }
-  },
-  {
-  "id": "dave_new_york",
-  "name": "Dave Easy New York Dough",
-  "style": "New York",
-  "description": "Simple 65% hydration dough designed for consistent results.",
-  "hydration": 65,
-  "salt": 2.5,
-  "sugar": 2,
-  "oil": 2,
-  "instantYeast": 0.3,
-  "recommendedFermentation": "24-48 hours",
-  "bestFor": "Home Oven and Pizza Oven",
-  "ballWeights": {
-    "12": 320,
-    "14": 390,
-    "16": 500
     }
   }
 ]
