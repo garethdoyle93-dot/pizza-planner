@@ -57,7 +57,32 @@
       </form>
       <p id="status" class="status" role="status" aria-live="polite">Loading recipes…</p>
     </section>
-
+    <section id="recipe-info" class="card" hidden>
+      <div class="recipe-info-grid">
+        <div>
+          <h3 id="recipe-name"></h3>
+          <p id="recipe-description"></p>
+        </div>
+        <div class="recipe-stats">
+          <div>
+            <strong>Style</strong>
+            <span id="recipe-style"></span>
+          </div>
+          <div>
+            <strong>Hydration</strong>
+            <span id="recipe-hydration"></span>
+          </div>
+          <div>
+            <strong>Fermentation</strong>
+            <span id="recipe-fermentation"></span>
+          </div>
+          <div>
+            <strong>Best For</strong>
+            <span id="recipe-best-for"></span>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="results" class="card results" aria-labelledby="results-heading" hidden>
       <div class="results-header">
         <div>
