@@ -34,5 +34,23 @@
       "14": 350,
       "16": 450
     }
+  },
+  {
+  "id": "dave_new_york",
+  "name": "Dave Easy New York Dough",
+  "style": "New York",
+  "description": "Simple 65% hydration dough designed for consistent results.",
+  "hydration": 65,
+  "salt": 2.5,
+  "sugar": 2,
+  "oil": 2,
+  "instantYeast": 0.3,
+  "recommendedFermentation": "24-48 hours",
+  "bestFor": "Home Oven and Pizza Oven",
+  "ballWeights": {
+    "12": 320,
+    "14": 390,
+    "16": 500
   }
+}
 ]
