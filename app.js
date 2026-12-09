@@ -46,16 +46,20 @@ function calculate() {
   const totalDoughWeight = doughBallWeight * quantity;
   const flour = totalDoughWeight * 100 / percentageTotal;
   const batch = {
-    'Dough ball weight': doughBallWeight,
-    'Total dough weight': totalDoughWeight,
-    Flour: flour * quantity,
-    Water: flour * recipe.hydration / 100 * quantity,
-    Salt: flour * recipe.salt / 100 * quantity,
-  };
-
-  if (recipe.sugar) batch.Sugar = flour * recipe.sugar / 100 * quantity;
-  if (recipe.oil) batch.Oil = flour * recipe.oil / 100 * quantity;
-  batch.Yeast = flour * yeastPercent / 100 * quantity;
+      'Dough ball weight': doughBallWeight,
+      'Total dough weight': totalDoughWeight,
+      Flour: flour,
+      Water: flour * recipe.hydration / 100,
+      Salt: flour * recipe.salt / 100,
+    };
+  
+  if (recipe.sugar)
+    batch.Sugar = flour * recipe.sugar / 100;
+  
+  if (recipe.oil)
+    batch.Oil = flour * recipe.oil / 100;
+  
+  batch.Yeast = flour * yeastPercent / 100;
 
   const rows = Object.entries(batch).map(([name, amount]) => {
     const precision = name === 'Yeast' ? 1 : 0;
