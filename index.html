@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Pizza Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="planner">
+    <header class="page-header">
+      <p class="eyebrow">Your next great pizza</p>
+      <h1>Pizza Planner</h1>
+      <p class="intro">Choose a dough, set your batch size, and get your ingredient weights.</p>
+    </header>
+
+    <section class="card" aria-labelledby="planner-heading">
+      <h2 id="planner-heading">Plan your dough</h2>
+      <form id="planner-form">
+        <div class="fields">
+          <label for="recipe">Recipe
+            <select id="recipe" name="recipe" required>
+              <option value="">Loading recipes…</option>
+            </select>
+          </label>
+
+          <label for="oven">Oven
+            <select id="oven" name="oven">
+              <option value="home">Home Oven</option>
+              <option value="pizza">Pizza Oven</option>
+            </select>
+          </label>
+
+          <label for="size">Dough ball size
+            <select id="size" name="size">
+              <option value="12">12 inch</option>
+              <option value="14">14 inch</option>
+              <option value="16">16 inch</option>
+            </select>
+          </label>
+
+          <label for="quantity">Quantity
+            <input id="quantity" name="quantity" type="number" min="1" max="20" step="1" value="1" required>
+            <span class="hint">1–20 dough balls</span>
+          </label>
+
+          <label for="yeast-type">Yeast type
+            <select id="yeast-type" name="yeastType">
+              <option value="instant">Instant</option>
+              <option value="active-dry">Active Dry</option>
+              <option value="fresh">Fresh</option>
+            </select>
+          </label>
+        </div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Loading recipes…</p>
+    </section>
+
+    <section id="results" class="card results" aria-labelledby="results-heading" hidden>
+      <div class="results-header">
+        <div>
+          <p class="eyebrow">Your batch</p>
+          <h2 id="results-heading">Ingredients</h2>
+        </div>
+        <span id="batch-summary" class="batch-summary"></span>
+      </div>
+      <dl id="ingredients" class="ingredient-list"></dl>
+      <p class="note">Yeast amounts are adjusted for the selected yeast type. Oven choice is saved for your plan; recipe amounts are unchanged.</p>
+    </section>
+
+    <footer>Made for better pizza nights.</footer>
+  </main>
+</body>
+</html>

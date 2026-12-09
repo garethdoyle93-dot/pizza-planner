@@ -1,0 +1,97 @@
+const form = document.querySelector('#planner-form');
+const recipeSelect = document.querySelector('#recipe');
+const quantityInput = document.querySelector('#quantity');
+const status = document.querySelector('#status');
+const results = document.querySelector('#results');
+const ingredients = document.querySelector('#ingredients');
+const batchSummary = document.querySelector('#batch-summary');
+
+let recipes = [];
+
+const yeastFactors = {
+  instant: 1,
+  'active-dry': 1.25,
+  fresh: 3,
+};
+
+function formatGrams(value, precision = 0) {
+  return `${Number(value.toFixed(precision))} g`;
+}
+
+function calculate() {
+  const recipe = recipes.find((item) => item.id === recipeSelect.value);
+  const quantity = Number(quantityInput.value);
+  const size = document.querySelector('#size').value;
+  const yeastType = document.querySelector('#yeast-type').value;
+
+  if (!recipe || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+    results.hidden = true;
+    status.textContent = recipe ? 'Choose a quantity from 1 to 20.' : '';
+    status.classList.toggle('error', Boolean(recipe));
+    return;
+  }
+
+  const ballWeight = recipe.ballWeights[size];
+  if (!ballWeight) {
+    results.hidden = true;
+    status.textContent = `This recipe has no ball weight for ${size} inch.`;
+    status.classList.add('error');
+    return;
+  }
+
+  // Recipe percentages are based on flour weight. Yeast is stored as instant yeast.
+  const yeastPercent = recipe.instantYeast * yeastFactors[yeastType];
+  const percentageTotal = 100 + recipe.hydration + recipe.salt + (recipe.sugar || 0) + (recipe.oil || 0) + yeastPercent;
+  const doughBallWeight = ballWeight;
+  const totalDoughWeight = doughBallWeight * quantity;
+  const flour = totalDoughWeight * 100 / percentageTotal;
+  const batch = {
+    'Dough ball weight': doughBallWeight,
+    'Total dough weight': totalDoughWeight,
+    Flour: flour * quantity,
+    Water: flour * recipe.hydration / 100 * quantity,
+    Salt: flour * recipe.salt / 100 * quantity,
+  };
+
+  if (recipe.sugar) batch.Sugar = flour * recipe.sugar / 100 * quantity;
+  if (recipe.oil) batch.Oil = flour * recipe.oil / 100 * quantity;
+  batch.Yeast = flour * yeastPercent / 100 * quantity;
+
+  const rows = Object.entries(batch).map(([name, amount]) => {
+    const precision = name === 'Yeast' ? 1 : 0;
+    const totalClass = name === 'Total dough weight' ? ' class="total"' : '';
+    return `<div${totalClass}><dt>${name}</dt><dd>${formatGrams(amount, precision)}</dd></div>`;
+  });
+
+  ingredients.innerHTML = rows.join('');
+  batchSummary.textContent = `${quantity} × ${size} inch · ${recipe.name} · ${document.querySelector('#oven').selectedOptions[0].text}`;
+  results.hidden = false;
+  status.textContent = '';
+  status.classList.remove('error');
+}
+
+async function loadRecipes() {
+  try {
+    const response = await fetch('data/recipes.json');
+    if (!response.ok) throw new Error(`Recipe data request failed (${response.status}).`);
+    recipes = await response.json();
+    if (!Array.isArray(recipes) || recipes.length === 0) throw new Error('No recipes are available.');
+
+    recipeSelect.replaceChildren(...recipes.map((recipe) => {
+      const option = document.createElement('option');
+      option.value = recipe.id;
+      option.textContent = recipe.name;
+      return option;
+    }));
+    calculate();
+  } catch (error) {
+    recipeSelect.replaceChildren(new Option('Recipes unavailable', ''));
+    status.textContent = 'Could not load recipes. Make sure the app is served over HTTP and try again.';
+    status.classList.add('error');
+    console.error(error);
+  }
+}
+
+form.addEventListener('input', calculate);
+form.addEventListener('change', calculate);
+loadRecipes();

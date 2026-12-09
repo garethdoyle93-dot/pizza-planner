@@ -1,0 +1,31 @@
+[
+  {
+    "id": "dave_goto",
+    "name": "Dave Go-To Dough",
+    "style": "new_york",
+    "hydration": 64.9,
+    "salt": 2.5,
+    "sugar": 1.9,
+    "oil": 1.9,
+    "instantYeast": 0.06,
+    "ballWeights": {
+      "12": 320,
+      "14": 390,
+      "16": 500
+    }
+  },
+  {
+    "id": "adam_gluten_free",
+    "name": "Adam Gluten Free",
+    "style": "gluten_free",
+    "hydration": 75,
+    "salt": 3,
+    "oil": 11.7,
+    "instantYeast": 0.33,
+    "ballWeights": {
+      "12": 280,
+      "14": 350,
+      "16": 450
+    }
+  }
+]
