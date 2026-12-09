@@ -94,6 +94,63 @@
       <dl id="ingredients" class="ingredient-list"></dl>
       <p class="note">Yeast amounts are adjusted for the selected yeast type. Oven choice is saved for your plan; recipe amounts are unchanged.</p>
     </section>
+    <section class="card" id="recipe-builder">
+      <h2>Add Recipe</h2>
+    
+      <label>
+        Recipe Name
+        <input type="text" id="new-name">
+      </label>
+    
+      <label>
+        Style
+        <input type="text" id="new-style">
+      </label>
+    
+      <label>
+        Description
+        <textarea id="new-description"></textarea>
+      </label>
+    
+      <label>
+        Hydration %
+        <input type="number" id="new-hydration">
+      </label>
+    
+      <label>
+        Salt %
+        <input type="number" id="new-salt">
+      </label>
+    
+      <label>
+        Oil %
+        <input type="number" id="new-oil">
+      </label>
+    
+      <label>
+        Sugar %
+        <input type="number" id="new-sugar">
+      </label>
+    
+      <label>
+        Instant Yeast %
+        <input type="number" id="new-yeast">
+      </label>
+    
+      <label>
+        Instructions
+        <textarea
+          id="new-instructions"
+          rows="8"
+          placeholder="One instruction per line">
+        </textarea>
+      </label>
+    
+      <button id="generateRecipe">
+        Generate Recipe JSON
+      </button>
+    </section>
+    
 
     <footer>Made for better pizza nights.</footer>
   </main>
