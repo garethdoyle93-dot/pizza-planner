@@ -5,6 +5,15 @@ const status = document.querySelector('#status');
 const results = document.querySelector('#results');
 const ingredients = document.querySelector('#ingredients');
 const batchSummary = document.querySelector('#batch-summary');
+const recipeInfo = document.querySelector('#recipe-info');
+const recipeName = document.querySelector('#recipe-name');
+const recipeDescription = document.querySelector('#recipe-description');
+const recipeStyle = document.querySelector('#recipe-style');
+const recipeHydration = document.querySelector('#recipe-hydration');
+const recipeFermentation = document.querySelector('#recipe-fermentation');
+const recipeBestFor = document.querySelector('#recipe-best-for');
+const recipeSource = document.querySelector('#recipe-source');
+const recipeSourceLink = document.querySelector('#recipe-source-link');
 
 let recipes = [];
 
@@ -17,9 +26,49 @@ const yeastFactors = {
 function formatGrams(value, precision = 0) {
   return `${Number(value.toFixed(precision))} g`;
 }
+function updateRecipeInfo(recipe) {
+
+  if (!recipe) {
+    recipeInfo.hidden = true;
+    return;
+  }
+
+  recipeName.textContent =
+    recipe.name || '';
+
+  recipeDescription.textContent =
+    recipe.description || '';
+
+  recipeStyle.textContent =
+    recipe.style || '';
+
+  recipeHydration.textContent =
+    `${recipe.hydration}%`;
+
+  recipeFermentation.textContent =
+    recipe.recommendedFermentation || '';
+
+  recipeBestFor.textContent =
+    recipe.bestFor || '';
+
+  recipeSource.textContent =
+    `${recipe.sourceName || ''} (${recipe.sourceType || ''})`;
+
+  if (recipe.sourceUrl) {
+    recipeSourceLink.href =
+      recipe.sourceUrl;
+
+    recipeSourceLink.hidden = false;
+  } else {
+    recipeSourceLink.hidden = true;
+  }
+
+  recipeInfo.hidden = false;
+}
 
 function calculate() {
   const recipe = recipes.find((item) => item.id === recipeSelect.value);
+  updateRecipeInfo(recipe);
   const quantity = Number(quantityInput.value);
   const size = document.querySelector('#size').value;
   const yeastType = document.querySelector('#yeast-type').value;
