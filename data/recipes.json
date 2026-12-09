@@ -1,12 +1,38 @@
 [
   {
-    "id": "test",
-    "name": "Test Recipe",
-    "hydration": 65,
+    "id": "dave_goto",
+    "name": "Dave Go-To Dough",
+    "style": "New York",
+    "description": "Balanced NY-style dough with excellent browning and chew.",
+    "hydration": 64.9,
     "salt": 2.5,
-    "instantYeast": 0.1,
+    "sugar": 1.9,
+    "oil": 1.9,
+    "instantYeast": 0.06,
+    "recommendedFermentation": "24-48 hours",
+    "bestFor": "Home Oven and Pizza Oven",
     "ballWeights": {
-      "14": 390
+      "12": 320,
+      "14": 390,
+      "16": 500
+    }
+  },
+  {
+    "id": "adam_gluten_free",
+    "name": "Adam Gluten Free",
+    "style": "Gluten Free",
+    "description": "High-hydration gluten-free dough based on Adam Atkins' Gozney recipe.",
+    "hydration": 75,
+    "salt": 3,
+    "sugar": 0,
+    "oil": 11.7,
+    "instantYeast": 0.33,
+    "recommendedFermentation": "24 hours",
+    "bestFor": "Pizza Oven",
+    "ballWeights": {
+      "12": 280,
+      "14": 350,
+      "16": 450
     }
   }
 ]
