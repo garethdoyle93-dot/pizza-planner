@@ -36,4 +36,90 @@
       "Stretch, top and bake."
     ],
     "ballWeights": {
-      "
+      "12": 320,
+      "14": 390,
+      "16": 500
+    }
+  },
+  {
+    "id": "adam_gluten_free",
+    "name": "Adam Gluten Free",
+    "category": "pizza",
+    "tags": [
+      "gluten-free",
+      "high-hydration",
+      "pizza-oven"
+    ],
+    "style": "Gluten Free",
+    "sourceName": "Peddling Pizza",
+    "sourceType": "YouTube",
+    "sourceUrl": "",
+    "description": "High-hydration gluten-free dough inspired by Adam Atkins' Gozney recipe.",
+    "prepTimeMinutes": 30,
+    "bakeTimeSeconds": 90,
+    "fermentationMinHours": 24,
+    "fermentationMaxHours": 24,
+    "hydration": 75,
+    "salt": 3,
+    "sugar": 0,
+    "oil": 11.7,
+    "instantYeast": 0.33,
+    "bestFor": "Pizza Oven",
+    "rating": 4,
+    "notes": "High hydration recipe that performs best at high temperatures.",
+    "instructions": [
+      "Activate yeast in water.",
+      "Mix flour, salt and olive oil until fully incorporated.",
+      "Divide into dough balls.",
+      "Cold ferment for 24 hours.",
+      "Bring to room temperature before stretching.",
+      "Top pizza and bake in a preheated pizza oven."
+    ],
+    "ballWeights": {
+      "12": 280,
+      "14": 350,
+      "16": 450
+    }
+  },
+  {
+    "id": "dave_easy",
+    "name": "Dave Easy Dough",
+    "category": "pizza",
+    "tags": [
+      "new-york",
+      "beginner",
+      "home-oven",
+      "pizza-oven"
+    ],
+    "style": "New York",
+    "sourceName": "Dave's Pizza Oven",
+    "sourceType": "YouTube",
+    "sourceUrl": "",
+    "description": "Simple, forgiving dough recipe designed for consistent results.",
+    "prepTimeMinutes": 25,
+    "bakeTimeSeconds": 90,
+    "fermentationMinHours": 24,
+    "fermentationMaxHours": 48,
+    "hydration": 65,
+    "salt": 2.5,
+    "sugar": 2,
+    "oil": 2,
+    "instantYeast": 0.3,
+    "bestFor": "Home Oven and Pizza Oven",
+    "rating": 4,
+    "notes": "Excellent beginner dough and easy weeknight option.",
+    "instructions": [
+      "Mix ingredients until a shaggy dough forms.",
+      "Rest for 20 minutes.",
+      "Perform stretch and folds.",
+      "Cold ferment for 24 to 48 hours.",
+      "Ball dough.",
+      "Bring to room temperature and bake."
+    ],
+    "ballWeights": {
+      "12": 320,
+      "14": 390,
+      "16": 500
+    }
+  }
+]
