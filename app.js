@@ -12,6 +12,9 @@ const recipeStyle = document.querySelector('#recipe-style');
 const recipeHydration = document.querySelector('#recipe-hydration');
 const recipePrepTime = document.querySelector('#recipe-prep-time');
 const recipeBakeTime = document.querySelector('#recipe-bake-time');
+const recipeFermentationTop = document.querySelector('#recipe-fermentation-top');
+const recipePrepTime = document.querySelector('#recipe-prep-time');
+const recipeBakeTime = document.querySelector('#recipe-bake-time');
 const recipeFermentation = document.querySelector('#recipe-fermentation');
 const recipeBestFor = document.querySelector('#recipe-best-for');
 const recipeSource = document.querySelector('#recipe-source');
@@ -47,6 +50,15 @@ function updateRecipeInfo(recipe) {
 
   recipeHydration.textContent =
     `${recipe.hydration}%`;
+  
+  recipePrepTime.textContent =
+    recipe.prepTime || 'Unknown';
+
+  recipeBakeTime.textContent =
+    recipe.bakeTime || 'Unknown';
+
+  recipeFermentationTop.textContent =
+    recipe.recommendedFermentation || 'Unknown';
   
    recipePrepTime.textContent =
     recipe.prepTime || 'Not specified';
