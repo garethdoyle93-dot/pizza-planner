@@ -215,3 +215,168 @@ async function loadRecipes() {
 form.addEventListener('input', calculate);
 form.addEventListener('change', calculate);
 loadRecipes();
+const generatedJson =
+  document.querySelector('#generated-json');
+
+document
+  .querySelector('#generate-json')
+  .addEventListener('click', generateRecipeJson);
+
+document
+  .querySelector('#copy-json')
+  .addEventListener('click', async () => {
+
+    await navigator.clipboard.writeText(
+      generatedJson.textContent
+    );
+
+    alert('JSON copied to clipboard');
+  });
+
+function generateRecipeJson() {
+
+  const recipe = {
+
+    id:
+      document
+        .querySelector('#builder-name')
+        .value
+        .trim()
+        .toLowerCase()
+        .replaceAll(' ', '_'),
+
+    name:
+      document
+        .querySelector('#builder-name')
+        .value,
+
+    author:
+      document
+        .querySelector('#builder-author')
+        .value,
+
+    category:
+      document
+        .querySelector('#builder-category')
+        .value,
+
+    tags:
+      document
+        .querySelector('#builder-tags')
+        .value
+        .split(',')
+        .map(t => t.trim())
+        .filter(Boolean),
+
+    style:
+      document
+        .querySelector('#builder-style')
+        .value,
+
+    sourceName:
+      document
+        .querySelector('#builder-source-name')
+        .value,
+
+    sourceType:
+      document
+        .querySelector('#builder-source-type')
+        .value,
+
+    sourceUrl:
+      document
+        .querySelector('#builder-source-url')
+        .value,
+
+    description:
+      document
+        .querySelector('#builder-description')
+        .value,
+
+    prepTimeMinutes:
+      Number(
+        document.querySelector('#builder-prep').value
+      ),
+
+    bakeTimeSeconds:
+      Number(
+        document.querySelector('#builder-bake').value
+      ),
+
+    fermentationMinHours:
+      Number(
+        document.querySelector('#builder-ferment-min').value
+      ),
+
+    fermentationMaxHours:
+      Number(
+        document.querySelector('#builder-ferment-max').value
+      ),
+
+    hydration:
+      Number(
+        document.querySelector('#builder-hydration').value
+      ),
+
+    salt:
+      Number(
+        document.querySelector('#builder-salt').value
+      ),
+
+    sugar:
+      Number(
+        document.querySelector('#builder-sugar').value
+      ),
+
+    oil:
+      Number(
+        document.querySelector('#builder-oil').value
+      ),
+
+    instantYeast:
+      Number(
+        document.querySelector('#builder-yeast').value
+      ),
+
+    bestFor:
+      document
+        .querySelector('#builder-best-for')
+        .value,
+
+    rating:
+      Number(
+        document.querySelector('#builder-rating').value
+      ),
+
+    notes:
+      document
+        .querySelector('#builder-notes')
+        .value,
+
+    instructions:
+      document
+        .querySelector('#builder-instructions')
+        .value
+        .split('\n')
+        .map(step => step.trim())
+        .filter(Boolean),
+
+    ballWeights: {
+      "12":
+        Number(
+          document.querySelector('#builder-12').value
+        ),
+      "14":
+        Number(
+          document.querySelector('#builder-14').value
+        ),
+      "16":
+        Number(
+          document.querySelector('#builder-16').value
+        )
+    }
+  };
+
+  generatedJson.textContent =
+    JSON.stringify(recipe, null, 2);
+}
