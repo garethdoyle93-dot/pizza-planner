@@ -15,10 +15,14 @@
     "recommendedFermentation": "24-48 hours",
     "bestFor": "Home Oven and Pizza Oven",
     "instructions": [
-      "Mix ingredients.",
-      "Cold ferment 24-48 hours.",
-      "Ball dough.",
-      "Bake at high temperature."
+        "Combine flour and water and mix until incorporated.",
+        "Rest the dough for 20 minutes.",
+        "Add salt, oil, and yeast and continue mixing.",
+        "Place dough in a covered container and refrigerate for 24-48 hours.",
+        "Divide into dough balls.",
+        "Allow dough balls to come to room temperature before stretching.",
+        "Stretch to desired size and top as desired.",
+        "Bake in a preheated pizza oven."
     ],
     "ballWeights": {
       "12": 320,
