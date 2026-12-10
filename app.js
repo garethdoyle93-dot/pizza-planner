@@ -8,15 +8,14 @@ const batchSummary = document.querySelector('#batch-summary');
 const recipeInfo = document.querySelector('#recipe-info');
 const recipeName = document.querySelector('#recipe-name');
 const recipeDescription = document.querySelector('#recipe-description');
+const recipeCategory = document.querySelector('#recipe-category');
 const recipeStyle = document.querySelector('#recipe-style');
 const recipeHydration = document.querySelector('#recipe-hydration');
+const recipeBestFor = document.querySelector('#recipe-best-for');
 const recipePrepTime = document.querySelector('#recipe-prep-time');
 const recipeBakeTime = document.querySelector('#recipe-bake-time');
 const recipeFermentationTop = document.querySelector('#recipe-fermentation-top');
-const recipePrepTime = document.querySelector('#recipe-prep-time');
-const recipeBakeTime = document.querySelector('#recipe-bake-time');
-const recipeFermentation = document.querySelector('#recipe-fermentation');
-const recipeBestFor = document.querySelector('#recipe-best-for');
+const recipeTags = document.querySelector('#recipe-tags');
 const recipeSource = document.querySelector('#recipe-source');
 const recipeSourceLink = document.querySelector('#recipe-source-link');
 const recipeInstructions = document.querySelector('#recipe-instructions-list');
@@ -34,64 +33,104 @@ function formatGrams(value, precision = 0) {
 }
 function updateRecipeInfo(recipe) {
 
-  if (!recipe) {
-    recipeInfo.hidden = true;
-    return;
-  }
-
-  recipeName.textContent =
-    recipe.name || '';
-
-  recipeDescription.textContent =
-    recipe.description || '';
-
-  recipeStyle.textContent =
-    recipe.style || '';
-
-  recipeHydration.textContent =
-    `${recipe.hydration}%`;
+    if (!recipe) {
+      recipeInfo.hidden = true;
+      return;
+    }
   
-  recipePrepTime.textContent =
-    recipe.prepTime || 'Unknown';
-
-  recipeBakeTime.textContent =
-    recipe.bakeTime || 'Unknown';
-
-  recipeFermentationTop.textContent =
-    recipe.recommendedFermentation || 'Unknown';
+    recipeName.textContent =
+      recipe.name || '';
   
-   recipePrepTime.textContent =
-    recipe.prepTime || 'Not specified';
-
-  recipeBakeTime.textContent =
-    recipe.bakeTime || 'Not specified';
-
-  recipeFermentation.textContent =
-    recipe.recommendedFermentation || '';
-
-  recipeBestFor.textContent =
-    recipe.bestFor || '';
-
-  recipeSource.textContent =
-    `${recipe.sourceName || ''} (${recipe.sourceType || ''})`;
-
-  if (recipe.sourceUrl) {
-    recipeSourceLink.href =
-      recipe.sourceUrl;
-
-    recipeSourceLink.hidden = false;
-  } else {
-    recipeSourceLink.hidden = true;
-  }
-  recipeInstructions.innerHTML = '';
-    (recipe.instructions || []).forEach(step => {
-      const li =
-        document.createElement('li');
-      li.textContent = step;
-      recipeInstructions.appendChild(li);
-  });
-
-  recipeInfo.hidden = false;
+    recipeDescription.textContent =
+      recipe.description || '';
+  
+    recipeCategory.textContent =
+      recipe.category || '';
+  
+    recipeStyle.textContent =
+      recipe.style || '';
+  
+    recipeHydration.textContent =
+      recipe.hydration
+        ? `${recipe.hydration}%`
+        : '';
+  
+    recipeTags.textContent =
+      (recipe.tags || [])
+        .map(tag => `#${tag}`)
+        .join(' ');
+  
+    recipePrepTime.textContent =
+      recipe.prepTimeMinutes
+        ? `${recipe.prepTimeMinutes} min`
+        : 'Unknown';
+  
+    recipeBakeTime.textContent =
+      recipe.bakeTimeSeconds
+        ? `${recipe.bakeTimeSeconds} sec`
+        : 'Unknown';
+  
+    if (
+      recipe.fermentationMinHours &&
+      recipe.fermentationMaxHours
+    ) {
+  
+      if (
+        recipe.fermentationMinHours ===
+        recipe.fermentationMaxHours
+      ) {
+  
+        recipeFermentationTop.textContent =
+          `${recipe.fermentationMinHours} hrs`;
+  
+      } else {
+  
+        recipeFermentationTop.textContent =
+          `${recipe.fermentationMinHours}-${recipe.fermentationMaxHours} hrs`;
+  
+      }
+  
+    } else {
+  
+      recipeFermentationTop.textContent =
+        'Unknown';
+  
+    }
+  
+    recipeBestFor.textContent =
+      recipe.bestFor || '';
+  
+    recipeSource.textContent =
+      `${recipe.sourceName || ''} (${recipe.sourceType || ''})`;
+  
+    if (recipe.sourceUrl) {
+  
+      recipeSourceLink.href =
+        recipe.sourceUrl;
+  
+      recipeSourceLink.hidden = false;
+  
+    } else {
+  
+      recipeSourceLink.hidden = true;
+  
+    }
+  
+    recipeInstructions.innerHTML = '';
+  
+    (recipe.instructions || [])
+      .forEach(step => {
+  
+        const li =
+          document.createElement('li');
+  
+        li.textContent = step;
+  
+        recipeInstructions.appendChild(li);
+  
+      });
+  
+    recipeInfo.hidden = false;
 }
 
 function calculate() {
