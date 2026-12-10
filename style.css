@@ -147,3 +147,9 @@ footer { padding: 24px 0 0; color: var(--muted); font-size: 0.78rem; text-align:
   gap: 0.25rem;
   align-items: center;
 }
+.recipe-tags {
+  margin: 0.5rem 0 1rem;
+  color: var(--tomato);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
