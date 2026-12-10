@@ -14,17 +14,16 @@
     "sugar": 1.9,
     "oil": 1.9,
     "instantYeast": 0.06,
-    "recommendedFermentation": "24-48 hours",
+    "recommendedFermentation": "24-48 hrs",
     "bestFor": "Home Oven and Pizza Oven",
     "instructions": [
-        "Combine flour and water and mix until incorporated.",
-        "Rest the dough for 20 minutes.",
-        "Add salt, oil, and yeast and continue mixing.",
-        "Place dough in a covered container and refrigerate for 24-48 hours.",
-        "Divide into dough balls.",
-        "Allow dough balls to come to room temperature before stretching.",
-        "Stretch to desired size and top as desired.",
-        "Bake in a preheated pizza oven."
+      "Combine flour and water and mix until fully incorporated.",
+      "Rest the dough for 20 minutes.",
+      "Add salt, oil and yeast and continue mixing until smooth.",
+      "Place dough in a covered container and refrigerate for 24 to 48 hours.",
+      "Divide into dough balls.",
+      "Allow dough balls to come to room temperature before stretching.",
+      "Stretch, top and bake."
     ],
     "ballWeights": {
       "12": 320,
@@ -39,7 +38,7 @@
     "sourceName": "Peddling Pizza",
     "sourceType": "YouTube",
     "sourceUrl": "",
-    "description": "High hydration gluten-free dough based on Adam Atkins' recipe.",
+    "description": "High hydration gluten-free dough based on Adam Atkins' Gozney recipe.",
     "prepTime": "30 min",
     "bakeTime": "90 sec",
     "hydration": 75,
@@ -47,18 +46,51 @@
     "sugar": 0,
     "oil": 11.7,
     "instantYeast": 0.33,
-    "recommendedFermentation": "24 hours",
+    "recommendedFermentation": "24 hrs",
     "bestFor": "Pizza Oven",
     "instructions": [
-      "Mix ingredients.",
-      "Ball dough.",
-      "Cold ferment.",
-      "Bake."
+      "Activate yeast in water.",
+      "Mix flour, salt and olive oil until fully incorporated.",
+      "Divide into dough balls.",
+      "Cold ferment for 24 hours.",
+      "Bring to room temperature before stretching.",
+      "Top pizza and bake in a preheated pizza oven."
     ],
     "ballWeights": {
       "12": 280,
       "14": 350,
       "16": 450
+    }
+  },
+  {
+    "id": "dave_easy",
+    "name": "Dave Easy Dough",
+    "style": "New York",
+    "sourceName": "Dave's Pizza Oven",
+    "sourceType": "YouTube",
+    "sourceUrl": "",
+    "description": "Simple, forgiving dough recipe designed for consistent results.",
+    "prepTime": "25 min",
+    "bakeTime": "90 sec",
+    "hydration": 65,
+    "salt": 2.5,
+    "sugar": 2,
+    "oil": 2,
+    "instantYeast": 0.3,
+    "recommendedFermentation": "24-48 hrs",
+    "bestFor": "Home Oven and Pizza Oven",
+    "instructions": [
+      "Mix ingredients until a shaggy dough forms.",
+      "Rest for 20 minutes.",
+      "Perform stretch and folds.",
+      "Cold ferment for 24 to 48 hours.",
+      "Ball dough.",
+      "Bring to room temperature and bake."
+    ],
+    "ballWeights": {
+      "12": 320,
+      "14": 390,
+      "16": 500
     }
   }
 ]
