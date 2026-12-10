@@ -153,3 +153,40 @@ footer { padding: 24px 0 0; color: var(--muted); font-size: 0.78rem; text-align:
   font-size: 0.85rem;
   font-weight: 600;
 }
+.recipe-builder {
+  margin-top: 20px;
+}
+
+.recipe-builder textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+}
+
+pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  background: #f8f8f8;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+button {
+  margin-top: 16px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: var(--tomato);
+  color: white;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+button:hover {
+  background: var(--tomato-dark);
+}
