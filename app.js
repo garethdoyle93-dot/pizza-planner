@@ -14,6 +14,7 @@ const recipeFermentation = document.querySelector('#recipe-fermentation');
 const recipeBestFor = document.querySelector('#recipe-best-for');
 const recipeSource = document.querySelector('#recipe-source');
 const recipeSourceLink = document.querySelector('#recipe-source-link');
+const recipeInstructions = document.querySelector('#recipe-instructions-list');
 
 let recipes = [];
 
