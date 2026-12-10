@@ -63,6 +63,13 @@ function updateRecipeInfo(recipe) {
   } else {
     recipeSourceLink.hidden = true;
   }
+  recipeInstructions.innerHTML = '';
+    (recipe.instructions || []).forEach(step => {
+      const li =
+        document.createElement('li');
+      li.textContent = step;
+      recipeInstructions.appendChild(li);
+  });
 
   recipeInfo.hidden = false;
 }
