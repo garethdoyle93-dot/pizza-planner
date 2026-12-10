@@ -131,3 +131,19 @@ footer { padding: 24px 0 0; color: var(--muted); font-size: 0.78rem; text-align:
   margin-bottom: 0.5rem;
   line-height: 1.5;
 }
+
+.recipe-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background: #f8f8f8;
+  border-radius: 8px;
+}
+
+.recipe-times span {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
