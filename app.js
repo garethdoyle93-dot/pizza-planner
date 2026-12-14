@@ -94,7 +94,6 @@ function updateBuilderStyles() {
   
   }
 
-}
 function updateRecipeInfo(recipe) {
 
     if (!recipe) {
