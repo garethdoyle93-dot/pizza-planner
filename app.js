@@ -323,9 +323,8 @@ function generateRecipeJson() {
       document
         .querySelector('#builder-author')
         .value,
-    yieldCount:
-      Number(
-        document.querySelector('#builder-yield').value
+    yieldCount: Number(
+      document.querySelector('#builder-yield').value
     ),
 
     category:
