@@ -167,8 +167,14 @@
         Oven choice is saved for your plan; recipe amounts are unchanged.
       </p>
     </section>
-    <section class="card recipe-builder">
+    <details class="card recipe-builder">
+      
 
+      <summary>Recipe Builder</summary>
+
+      <div id="builder-errors"
+        class="status error"></div>
+      
       <h2>Recipe Builder</h2>
     
       <p class="note">
@@ -178,7 +184,7 @@
       <div class="fields">
     
         <label>
-          Recipe Name
+          Recipe Name*
           <input id="builder-name" type="text">
         </label>
     
@@ -186,9 +192,29 @@
           Author / Creator
           <input id="builder-author" type="text">
         </label>
+        <label>
+          Yield Count
+          <input id="builder-yield" type="number">
+          <span class="hint">
+            Number of dough balls produced
+          </span>
+        </label>
     
         <label>
-          Category
+          Category *
+          <select id="builder-category">
+            <option value="pizza">Pizza</option>
+            <option value="bread">Bread</option>
+            <option value="bbq">BBQ</option>
+            <option value="dessert">Dessert</option>
+            <option value="appetizer">Appetizer</option>
+            <option value="other">Other</option>
+          </select>
+        
+          <span class="hint">
+            Pizza, Bread, BBQ, Dessert
+          </span>
+        </label>
           <select id="builder-category">
             <option value="pizza">Pizza</option>
             <option value="bread">Bread</option>
@@ -200,7 +226,15 @@
         </label>
     
         <label>
-          Style
+          Style *
+          <select id="builder-style">
+            ...
+          </select>
+        
+          <span class="hint">
+            New York, Neapolitan, Detroit, Sicilian
+          </span>
+        </label>
           <select id="builder-style">
             <option value="New York">New York</option>
             <option value="Neapolitan">Neapolitan</option>
@@ -220,6 +254,15 @@
             id="builder-tags"
             type="text"
             placeholder="new-york,cold-ferment,home-oven">
+        
+          <span class="hint">
+            Comma separated tags
+          </span>
+        </label>
+          <input
+            id="builder-tags"
+            type="text"
+            placeholder="new-york,cold-ferment,home-oven">
         </label>
     
         <label>
@@ -234,7 +277,7 @@
       </div>
     
       <label>
-        Description
+        Description *
         <textarea id="builder-description"></textarea>
       </label>
     
@@ -243,7 +286,7 @@
       <div class="fields">
     
         <label>
-          Source Name
+          Source Name *
           <input id="builder-source-name" type="text">
         </label>
     
@@ -272,12 +315,12 @@
       <div class="fields">
     
         <label>
-          Prep Time Minutes
+          Prep Time Minutes *
           <input id="builder-prep" type="number">
         </label>
     
         <label>
-          Bake Time Seconds
+          Bake Time Seconds *
           <input id="builder-bake" type="number">
         </label>
     
@@ -298,12 +341,12 @@
       <div class="fields">
     
         <label>
-          Hydration %
+          Hydration % *
           <input id="builder-hydration" type="number" step="0.1">
         </label>
     
         <label>
-          Salt %
+          Salt % *
           <input id="builder-salt" type="number" step="0.1">
         </label>
     
@@ -318,7 +361,7 @@
         </label>
     
         <label>
-          Instant Yeast %
+          Instant Yeast % *
           <input id="builder-yeast" type="number" step="0.01">
         </label>
     
@@ -328,18 +371,18 @@
     
       <div class="fields">
     
-        <label>
-          12 Inch
+        <label> 
+          12 Inch *
           <input id="builder-12" type="number">
         </label>
     
         <label>
-          14 Inch
+          14 Inch *
           <input id="builder-14" type="number">
         </label>
     
         <label>
-          16 Inch
+          16 Inch *
           <input id="builder-16" type="number">
         </label>
     
@@ -356,7 +399,7 @@
       </label>
     
       <label>
-        Instructions (one step per line)
+        Instructions (one step per line) *
         <textarea id="builder-instructions" rows="8"></textarea>
       </label>
     
@@ -364,7 +407,7 @@
         Generate JSON
       </button>
     
-    </section>
+    </details>
     
     <section class="card">
     
