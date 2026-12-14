@@ -19,6 +19,8 @@ const recipeTags = document.querySelector('#recipe-tags');
 const recipeSource = document.querySelector('#recipe-source');
 const recipeSourceLink = document.querySelector('#recipe-source-link');
 const recipeInstructions = document.querySelector('#recipe-instructions-list');
+const builderCategory = document.querySelector('#builder-category');
+const builderStyle = document.querySelector('#builder-style');
 
 let recipes = [];
 
@@ -27,9 +29,70 @@ const yeastFactors = {
   'active-dry': 1.25,
   fresh: 3,
 };
+const styleOptions = {
+
+  pizza: [
+    'New York',
+    'Neapolitan',
+    'Detroit',
+    'Chicago',
+    'Roman',
+    'Sicilian',
+    'Gluten Free',
+    'Pan Pizza',
+    'Other'
+  ],
+
+  bread: [
+    'Sandwich Roll',
+    'French Bread',
+    'Ciabatta Bread',
+    'Pita Bread',
+    'Hamburger Buns',
+    'Other'
+  ]
+
+};
 
 function formatGrams(value, precision = 0) {
   return `${Number(value.toFixed(precision))} g`;
+}
+function updateBuilderStyles() {
+
+    const category =
+      builderCategory.value;
+  
+    const styles =
+      styleOptions[category] || [];
+  
+    const currentValue =
+      builderStyle.value;
+  
+    builderStyle.innerHTML = '';
+  
+    styles.forEach(style => {
+  
+      const option =
+        document.createElement('option');
+  
+      option.value = style;
+      option.textContent = style;
+  
+      builderStyle.appendChild(option);
+  
+    });
+  
+    if (
+      styles.includes(currentValue)
+    ) {
+  
+      builderStyle.value =
+        currentValue;
+  
+    }
+  
+  }
+
 }
 function updateRecipeInfo(recipe) {
 
@@ -214,9 +277,15 @@ async function loadRecipes() {
 
 form.addEventListener('input', calculate);
 form.addEventListener('change', calculate);
+builderCategory.addEventListener(
+  'change',
+  updateBuilderStyles
+);
 loadRecipes();
+updateBuilderStyles();
 const generatedJson =
   document.querySelector('#generated-json');
+
 
 document
   .querySelector('#generate-json')
