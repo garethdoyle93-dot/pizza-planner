@@ -205,22 +205,15 @@
           <select id="builder-category">
             <option value="pizza">Pizza</option>
             <option value="bread">Bread</option>
-            <option value="bbq">BBQ</option>
-            <option value="dessert">Dessert</option>
-            <option value="appetizer">Appetizer</option>
-            <option value="other">Other</option>
           </select>
         
           <span class="hint">
-            Pizza, Bread, BBQ, Dessert
+            Recipe type determines which fields will appear.
           </span>
         </label>    
         <label>
-          Style *     
-          <span class="hint">
-            New York, Neapolitan, Detroit, Sicilian
-          </span>
-        </label>
+          Style *
+        
           <select id="builder-style">
             <option value="New York">New York</option>
             <option value="Neapolitan">Neapolitan</option>
@@ -232,8 +225,13 @@
             <option value="Pan Pizza">Pan Pizza</option>
             <option value="Other">Other</option>
           </select>
+        
+          <span class="hint">
+            Will become dynamic based on category later
+          </span>
+        
         </label>
-    
+            
         <label>
           Tags
           <input
