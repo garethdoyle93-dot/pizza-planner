@@ -22,6 +22,8 @@ const recipeInstructions = document.querySelector('#recipe-instructions-list');
 const builderCategory = document.querySelector('#builder-category');
 const builderStyle = document.querySelector('#builder-style');
 const builderYield = document.querySelector('#builder-yield');
+const yieldField = document.querySelector('#yield-field');
+const pizzaBallWeights = document.querySelector('#pizza-ball-weights');
 
 let recipes = [];
 
@@ -54,6 +56,24 @@ const styleOptions = {
   ]
 
 };
+function updateCategoryFields() {
+  
+    const category =
+      builderCategory.value;
+  
+    if (category === 'bread') {
+  
+      yieldField.hidden = false;
+      pizzaBallWeights.hidden = true;
+  
+    } else {
+  
+      yieldField.hidden = true;
+      pizzaBallWeights.hidden = false;
+  
+    }
+  
+  },
 
 function formatGrams(value, precision = 0) {
   return `${Number(value.toFixed(precision))} g`;
@@ -281,8 +301,13 @@ builderCategory.addEventListener(
   'change',
   updateBuilderStyles
 );
+builderCategory.addEventListener(
+  'change',
+  updateCategoryFields
+);
 loadRecipes();
 updateBuilderStyles();
+updateCategoryFields();
 const generatedJson =
   document.querySelector('#generated-json');
 
