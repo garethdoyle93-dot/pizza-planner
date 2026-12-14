@@ -21,6 +21,7 @@ const recipeSourceLink = document.querySelector('#recipe-source-link');
 const recipeInstructions = document.querySelector('#recipe-instructions-list');
 const builderCategory = document.querySelector('#builder-category');
 const builderStyle = document.querySelector('#builder-style');
+const builderYield = document.querySelector('#builder-yield');
 
 let recipes = [];
 
@@ -323,6 +324,10 @@ function generateRecipeJson() {
       document
         .querySelector('#builder-author')
         .value,
+    yieldCount:
+      Number(
+        document.querySelector('#builder-yield').value
+    ),
 
     category:
       document
@@ -367,10 +372,10 @@ function generateRecipeJson() {
         document.querySelector('#builder-prep').value
       ),
 
-    bakeTimeSeconds:
+    bakeTimeMinutes:
       Number(
         document.querySelector('#builder-bake').value
-      ),
+     ),
 
     fermentationMinHours:
       Number(
