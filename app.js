@@ -219,9 +219,48 @@ function renderRecipeLibrary() {
     
       }
     
-      recipeList.innerHTML =
+     recipeList.innerHTML =
         filtered.map(recipe => `
-          <div class="recipe-card">
+      
+          <div
+            class="recipe-card"
+            data-id="${recipe.id}">
+      
+            <strong>
+              ${recipe.name}
+            </strong>
+      
+            <div>
+              ${recipe.category}
+            </div>
+      
+            <div>
+              ${recipe.style}
+            </div>
+      
+          </div>
+      
+        `).join('');
+  recipeList
+    .querySelectorAll('.recipe-card')
+    .forEach(card => {
+  
+      card.addEventListener(
+        'click',
+        () => {
+  
+          recipeSelect.value =
+            card.dataset.id;
+  
+          calculate();
+  
+        }
+      );
+  
+    });
+          <div
+            class="recipe-card"
+            data-id="${recipe.id}">
     
             <strong>
               ${recipe.name}
