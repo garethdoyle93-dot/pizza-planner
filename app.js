@@ -171,7 +171,10 @@ function updateLibraryStyles() {
     
     }
 function renderRecipeLibrary() {
-
+      console.log(
+      'Rendering Library:',
+      recipes.length
+    );
       let filtered =
         [...recipes];
     
@@ -429,6 +432,10 @@ async function loadRecipes() {
     const response = await fetch('data/recipes.json');
     if (!response.ok) throw new Error(`Recipe data request failed (${response.status}).`);
     recipes = await response.json();
+    console.log(
+      'Recipes Loaded:',
+      recipes.length
+    );
     if (!Array.isArray(recipes) || recipes.length === 0) throw new Error('No recipes are available.');
 
     recipeSelect.replaceChildren(...recipes.map((recipe) => {
@@ -482,9 +489,6 @@ loadRecipes();
 
 updateBuilderStyles();
 updateCategoryFields();
-
-updateLibraryStyles();
-renderRecipeLibrary();
 
 const generatedJson =
   document.querySelector('#generated-json');
