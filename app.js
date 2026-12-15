@@ -59,7 +59,7 @@ const styleOptions = {
     'Other'
   ]
 };
-const libraryStyles = {
+const styleOptions = {
 
     pizza: [
       'New York',
@@ -140,7 +140,7 @@ function updateBuilderStyles() {
   
   }
 
-function updateLibraryStyles() {
+function updatestyleOptions() {
 
       const category =
         libraryCategory.value;
@@ -155,7 +155,7 @@ function updateLibraryStyles() {
       }
     
       const styles =
-        libraryStyles[category] || [];
+        styleOptions[category] || [];
     
       styles.forEach(style => {
     
@@ -451,7 +451,7 @@ async function loadRecipes() {
       return option;
     }));
     calculate();
-    updateLibraryStyles();
+    updatestyleOptions();
     renderRecipeLibrary();
   } catch (error) {
     recipeSelect.replaceChildren(new Option('Recipes unavailable', ''));
@@ -475,7 +475,7 @@ libraryCategory.addEventListener(
       'change',
       () => {
     
-        updateLibraryStyles();
+        updatestyleOptions();
     
         renderRecipeLibrary();
     
