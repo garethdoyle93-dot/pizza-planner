@@ -263,6 +263,7 @@ function renderRecipeLibrary() {
       );
   
     });
+}
   
 function updateRecipeInfo(recipe) {
 
