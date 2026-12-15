@@ -59,7 +59,7 @@ const styleOptions = {
     'Other'
   ]
 };
-const libraryStyles = {
+const s = {
 
     pizza: [
       'New York',
@@ -140,7 +140,7 @@ function updateBuilderStyles() {
   
   }
 
-function updateLibraryStyles() {
+function updates() {
 
       const category =
         libraryCategory.value;
@@ -234,11 +234,11 @@ function renderRecipeLibrary() {
           </strong>
     
           <div>
-            ${recipe.category}
+            ${recipe.category || 'Unknown'}
           </div>
     
           <div>
-            ${recipe.style}
+            ${recipe.style || 'Unknown'}
           </div>
     
         </div>
@@ -262,11 +262,6 @@ function renderRecipeLibrary() {
           card.classList.add('selected');
           recipeSelect.value =
             card.dataset.id;
-          
-          recipeSelect.dispatchEvent(
-            new Event('change')
-          );
-
           calculate();
           document
             .querySelector('#recipe-info')
