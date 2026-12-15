@@ -255,7 +255,11 @@ function renderRecipeLibrary() {
   
           recipeSelect.value =
             card.dataset.id;
-  
+          
+          recipeSelect.dispatchEvent(
+            new Event('change')
+          );
+
           calculate();
           document
             .querySelector('#recipe-info')
