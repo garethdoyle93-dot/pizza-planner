@@ -220,27 +220,28 @@ function renderRecipeLibrary() {
       }
     
      recipeList.innerHTML =
-        filtered.map(recipe => `
-      
-          <div
-            class="recipe-card"
-            data-id="${recipe.id}">
-      
-            <strong>
-              ${recipe.name}
-            </strong>
-      
-            <div>
-              ${recipe.category}
-            </div>
-      
-            <div>
-              ${recipe.style}
-            </div>
-      
+      filtered.map(recipe => `
+    
+        <div
+          class="recipe-card"
+          data-id="${recipe.id}">
+    
+          <strong>
+            ${recipe.name}
+          </strong>
+    
+          <div>
+            ${recipe.category}
           </div>
-      
-        `).join('');
+    
+          <div>
+            ${recipe.style}
+          </div>
+    
+        </div>
+    
+      `).join('');
+  
   recipeList
     .querySelectorAll('.recipe-card')
     .forEach(card => {
@@ -253,31 +254,15 @@ function renderRecipeLibrary() {
             card.dataset.id;
   
           calculate();
-  
+          document
+            .querySelector('#recipe-info')
+            .scrollIntoView({
+              behavior: 'smooth'
+            });
         }
       );
   
     });
-          <div
-            class="recipe-card"
-            data-id="${recipe.id}">
-    
-            <strong>
-              ${recipe.name}
-            </strong>
-    
-            <div>
-              ${recipe.category}
-            </div>
-    
-            <div>
-              ${recipe.style}
-            </div>
-    
-          </div>
-        `).join('');
-    
-    }
 
 function updateRecipeInfo(recipe) {
 
