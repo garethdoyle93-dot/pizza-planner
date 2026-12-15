@@ -479,8 +479,13 @@ librarySearch.addEventListener(
       renderRecipeLibrary
 );
 loadRecipes();
+
 updateBuilderStyles();
 updateCategoryFields();
+
+updateLibraryStyles();
+renderRecipeLibrary();
+
 const generatedJson =
   document.querySelector('#generated-json');
 
