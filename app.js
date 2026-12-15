@@ -118,7 +118,7 @@ function updateBuilderStyles() {
   
   }
 
-function updateLibraryStyles() {
+function () {
 
       const category =
         libraryCategory.value;
@@ -453,7 +453,7 @@ libraryCategory.addEventListener(
       'change',
       () => {
     
-        updateLibraryStyles
+        updateLibraryStyles();
     
         renderRecipeLibrary();
     
