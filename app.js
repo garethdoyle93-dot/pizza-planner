@@ -36,7 +36,7 @@ const yeastFactors = {
   'active-dry': 1.25,
   fresh: 3,
 };
-const styleOptions = {
+const libraryStyles = {
 
   pizza: [
     'New York',
@@ -59,28 +59,6 @@ const styleOptions = {
     'Other'
   ]
 };
-const styleOptions = {
-
-    pizza: [
-      'New York',
-      'Neapolitan',
-      'Detroit',
-      'Chicago',
-      'Roman',
-      'Sicilian',
-      'Gluten Free',
-      'Pan Pizza'
-    ],
-  
-    bread: [
-      'Sandwich Roll',
-      'French Bread',
-      'Ciabatta Bread',
-      'Pita Bread',
-      'Hamburger Buns'
-    ]
-  
-  };
 
 function updateCategoryFields() {
   
@@ -110,7 +88,7 @@ function updateBuilderStyles() {
       builderCategory.value;
   
     const styles =
-      styleOptions[category] || [];
+      libraryStyles[category] || [];
   
     const currentValue =
       builderStyle.value;
@@ -140,7 +118,7 @@ function updateBuilderStyles() {
   
   }
 
-function updatestyleOptions() {
+function updateLibraryStyles() {
 
       const category =
         libraryCategory.value;
@@ -155,7 +133,7 @@ function updatestyleOptions() {
       }
     
       const styles =
-        styleOptions[category] || [];
+        libraryStyles[category] || [];
     
       styles.forEach(style => {
     
@@ -451,7 +429,7 @@ async function loadRecipes() {
       return option;
     }));
     calculate();
-    updateLibraryStyles
+    
     renderRecipeLibrary();
   } catch (error) {
     recipeSelect.replaceChildren(new Option('Recipes unavailable', ''));
