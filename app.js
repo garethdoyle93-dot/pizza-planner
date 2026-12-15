@@ -27,7 +27,7 @@ const pizzaBallWeights = document.querySelector('#pizza-ball-weights');
 const libraryCategory =  document.querySelector('#library-category');
 const libraryStyle = document.querySelector('#library-style');
 const librarySearch = document.querySelector('#library-search');
-const  = document.querySelector('#recipe-list');
+const recipeList = document.querySelector('#recipe-list');
 
 let recipes = [];
 
