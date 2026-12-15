@@ -253,6 +253,13 @@ function renderRecipeLibrary() {
         'click',
         () => {
   
+          recipeList
+            .querySelectorAll('.recipe-card')
+            .forEach(c =>
+              c.classList.remove('selected')
+            );
+          
+          card.classList.add('selected');
           recipeSelect.value =
             card.dataset.id;
           
