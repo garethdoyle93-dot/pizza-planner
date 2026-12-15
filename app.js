@@ -24,6 +24,10 @@ const builderStyle = document.querySelector('#builder-style');
 const builderYield = document.querySelector('#builder-yield');
 const yieldField = document.querySelector('#yield-field');
 const pizzaBallWeights = document.querySelector('#pizza-ball-weights');
+const libraryCategory =  document.querySelector('#library-category');
+const libraryStyle = document.querySelector('#library-style');
+const librarySearch = document.querySelector('#library-search');
+const recipeList = document.querySelector('#recipe-list');
 
 let recipes = [];
 
@@ -54,8 +58,30 @@ const styleOptions = {
     'Hamburger Buns',
     'Other'
   ]
-
 };
+const libraryStyles = {
+
+    pizza: [
+      'New York',
+      'Neapolitan',
+      'Detroit',
+      'Chicago',
+      'Roman',
+      'Sicilian',
+      'Gluten Free',
+      'Pan Pizza'
+    ],
+  
+    bread: [
+      'Sandwich Roll',
+      'French Bread',
+      'Ciabatta Bread',
+      'Pita Bread',
+      'Hamburger Buns'
+    ]
+  
+  };
+
 function updateCategoryFields() {
   
     const category =
@@ -73,7 +99,7 @@ function updateCategoryFields() {
   
     }
   
-  },
+  }
 
 function formatGrams(value, precision = 0) {
   return `${Number(value.toFixed(precision))} g`;
@@ -149,8 +175,8 @@ function updateRecipeInfo(recipe) {
         : 'Unknown';
   
     recipeBakeTime.textContent =
-      recipe.bakeTimeSeconds
-        ? `${recipe.bakeTimeSeconds} sec`
+      recipe.bakeTimeMinutes
+        ? `${recipe.bakeTimeMinutes} min`
         : 'Unknown';
   
     if (
