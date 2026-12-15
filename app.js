@@ -140,6 +140,106 @@ function updateBuilderStyles() {
   
   }
 
+function updateLibraryStyles() {
+
+      const category =
+        libraryCategory.value;
+    
+      libraryStyle.innerHTML =
+        '<option value="all">All Styles</option>';
+    
+      if (
+        category === 'all'
+      ) {
+        return;
+      }
+    
+      const styles =
+        libraryStyles[category] || [];
+    
+      styles.forEach(style => {
+    
+        const option =
+          document.createElement('option');
+    
+        option.value = style;
+        option.textContent = style;
+    
+        libraryStyle.appendChild(option);
+    
+      });
+    
+    }
+function renderRecipeLibrary() {
+
+      let filtered =
+        [...recipes];
+    
+      const category =
+        libraryCategory.value;
+    
+      const style =
+        libraryStyle.value;
+    
+      const search =
+        librarySearch.value
+          .toLowerCase();
+    
+      if (
+        category !== 'all'
+      ) {
+    
+        filtered =
+          filtered.filter(recipe =>
+            recipe.category === category
+          );
+    
+      }
+    
+      if (
+        style &&
+        style !== 'all'
+      ) {
+    
+        filtered =
+          filtered.filter(recipe =>
+            recipe.style === style
+          );
+    
+      }
+    
+      if (search) {
+    
+        filtered =
+          filtered.filter(recipe =>
+            recipe.name
+              .toLowerCase()
+              .includes(search)
+          );
+    
+      }
+    
+      recipeList.innerHTML =
+        filtered.map(recipe => `
+          <div class="recipe-card">
+    
+            <strong>
+              ${recipe.name}
+            </strong>
+    
+            <div>
+              ${recipe.category}
+            </div>
+    
+            <div>
+              ${recipe.style}
+            </div>
+    
+          </div>
+        `).join('');
+    
+    }
+
 function updateRecipeInfo(recipe) {
 
     if (!recipe) {
@@ -313,6 +413,8 @@ async function loadRecipes() {
       return option;
     }));
     calculate();
+    updateLibraryStyles();
+    renderRecipeLibrary();
   } catch (error) {
     recipeSelect.replaceChildren(new Option('Recipes unavailable', ''));
     status.textContent = 'Could not load recipes. Make sure the app is served over HTTP and try again.';
@@ -330,6 +432,26 @@ builderCategory.addEventListener(
 builderCategory.addEventListener(
   'change',
   updateCategoryFields
+);
+libraryCategory.addEventListener(
+      'change',
+      () => {
+    
+        updateLibraryStyles();
+    
+        renderRecipeLibrary();
+    
+    }
+);
+    
+libraryStyle.addEventListener(
+      'change',
+      renderRecipeLibrary
+);
+    
+librarySearch.addEventListener(
+      'input',
+      renderRecipeLibrary
 );
 loadRecipes();
 updateBuilderStyles();
