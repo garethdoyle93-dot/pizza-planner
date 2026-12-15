@@ -19,6 +19,49 @@
     </header>
 
     <section class="card" aria-labelledby="planner-heading">
+      <section class="card" id="recipe-library">
+
+        <h2>Recipe Library</h2>
+      
+        <p class="note">
+          Browse and search saved recipes.
+        </p>
+      
+        <div class="fields">
+      
+          <label>
+            Category
+            <select id="library-category">
+              <option value="all">All</option>
+              <option value="pizza">Pizza</option>
+              <option value="bread">Bread</option>
+            </select>
+          </label>
+      
+          <label>
+            Style
+            <select id="library-style">
+              <option value="all">
+                All Styles
+              </option>
+            </select>
+          </label>
+      
+        </div>
+      
+        <label>
+          Search
+      
+          <input
+            id="library-search"
+            type="text"
+            placeholder="Search recipes">
+        </label>
+      
+        <div id="recipe-list">
+        </div>
+      
+      </section>
       <h2 id="planner-heading">Plan your dough</h2>
 
       <form id="planner-form">
