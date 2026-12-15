@@ -451,7 +451,7 @@ async function loadRecipes() {
       return option;
     }));
     calculate();
-    updatestyleOptions();
+    updateLibraryStyles
     renderRecipeLibrary();
   } catch (error) {
     recipeSelect.replaceChildren(new Option('Recipes unavailable', ''));
@@ -475,7 +475,7 @@ libraryCategory.addEventListener(
       'change',
       () => {
     
-        updatestyleOptions();
+        updateLibraryStyles
     
         renderRecipeLibrary();
     
