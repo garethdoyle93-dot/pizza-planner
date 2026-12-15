@@ -190,3 +190,8 @@ button {
 button:hover {
   background: var(--tomato-dark);
 }
+
+.recipe-card.selected {
+  border-color: var(--tomato);
+  background: #fff7f2;
+}
