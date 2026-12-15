@@ -59,7 +59,7 @@ const styleOptions = {
     'Other'
   ]
 };
-const s = {
+const libraryStyles = {
 
     pizza: [
       'New York',
@@ -146,7 +146,7 @@ function updates() {
         libraryCategory.value;
     
       libraryStyle.innerHTML =
-        '<option value="all">All Styles</option>';
+       '<option value="all">All Styles</option>';
     
       if (
         category === 'all'
