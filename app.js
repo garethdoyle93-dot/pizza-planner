@@ -688,7 +688,105 @@ function addIngredientRow() {
   ingredientSection.appendChild(row);
 
 }
+function calculateFormula() {
 
+  const rows =
+    document.querySelectorAll(
+      '.ingredient-row'
+    );
+
+  let flour = 0;
+  let water = 0;
+  let salt = 0;
+  let sugar = 0;
+  let oil = 0;
+  let yeast = 0;
+
+  rows.forEach(row => {
+
+    const name =
+      row
+        .querySelector('.ingredient-name')
+        .value
+        .toLowerCase();
+
+    const amount =
+      Number(
+        row
+          .querySelector('.ingredient-amount')
+          .value
+      ) || 0;
+
+    if (name.includes('flour'))
+      flour += amount;
+
+    if (name.includes('water'))
+      water += amount;
+
+    if (name.includes('salt'))
+      salt += amount;
+
+    if (name.includes('sugar'))
+      sugar += amount;
+
+    if (name.includes('oil'))
+      oil += amount;
+
+    if (name.includes('yeast'))
+      yeast += amount;
+
+  });
+
+  if (!flour) {
+    return;
+  }
+
+  formulaHydration.textContent =
+    `${(
+      water / flour * 100
+    ).toFixed(1)}%`;
+
+  formulaSalt.textContent =
+    `${(
+      salt / flour * 100
+    ).toFixed(1)}%`;
+
+  formulaSugar.textContent =
+    `${(
+      sugar / flour * 100
+    ).toFixed(1)}%`;
+
+  formulaOil.textContent =
+    `${(
+      oil / flour * 100
+    ).toFixed(1)}%`;
+
+  formulaYeast.textContent =
+    `${(
+      yeast / flour * 100
+    ).toFixed(2)}%`;
+
+}
+
+document.addEventListener(
+  'input',
+  event => {
+
+    if (
+      event.target.classList.contains(
+        'ingredient-name'
+      ) ||
+      event.target.classList.contains(
+        'ingredient-amount'
+      )
+    ) {
+
+      calculateFormula();
+
+    }
+
+  }
+);
 document.addEventListener(
   'input',
   event => {
