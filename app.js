@@ -28,6 +28,13 @@ const libraryCategory =  document.querySelector('#library-category');
 const libraryStyle = document.querySelector('#library-style');
 const librarySearch = document.querySelector('#library-search');
 const recipeList = document.querySelector('#recipe-list');
+const ingredientSection = document.querySelector('#ingredient-section');
+const addIngredientButton = document.querySelector('#add-ingredient');
+const formulaHydration = document.querySelector('#formula-hydration');
+const formulaSalt = document.querySelector('#formula-salt');
+const formulaSugar = document.querySelector('#formula-sugar');
+const formulaOil = document.querySelector('#formula-oil');
+const formulaYeast = document.querySelector('#formula-yeast');
 
 let recipes = [];
 
