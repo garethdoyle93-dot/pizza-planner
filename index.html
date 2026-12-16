@@ -235,6 +235,41 @@
           <input id="builder-author" type="text">
         </label>
         <label id="yield-field">
+          <label>
+            Yield Unit
+          
+            <select id="builder-yield-unit">
+          
+              <option value="pizza">
+                Pizza
+              </option>
+          
+              <option value="dough-ball">
+                Dough Ball
+              </option>
+          
+              <option value="roll">
+                Roll
+              </option>
+          
+              <option value="loaf">
+                Loaf
+              </option>
+          
+            </select>
+          
+          </label>
+          
+          <label id="pizza-size-field">
+          
+            Pizza Size
+          
+            <input
+              id="builder-pizza-size"
+              type="number"
+              placeholder="12">
+          
+          </label>
           Yield Count
           <input id="builder-yield" type="number">
           <span class="hint">
@@ -458,35 +493,7 @@
       
       </div>
     
-      <div id="pizza-ball-weights">
-
-        <h3>Ball Weights</h3>
-      
-        <div class="fields">
-    
-        <label> 
-          12 Inch *
-          <input id="builder-12" type="number">
-        </label>
-    
-        <label>
-          14 Inch *
-          <input id="builder-14" type="number">
-        </label>
-    
-        <label>
-          16 Inch *
-          <input id="builder-16" type="number">
-        </label>
-    
-      </div>
-      </div>
-    
-      <label>
-        Rating
-        <input id="builder-rating" type="number" min="1" max="5">
-      </label>
-    
+       
       <label>
         Notes
         <textarea id="builder-notes"></textarea>
