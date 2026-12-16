@@ -476,6 +476,10 @@ librarySearch.addEventListener(
       'input',
       renderRecipeLibrary
 );
+addIngredientButton.addEventListener(
+  'click',
+  addIngredientRow
+);
 loadRecipes();
 
 updateBuilderStyles();
@@ -650,3 +654,59 @@ function generateRecipeJson() {
   generatedJson.textContent =
     JSON.stringify(recipe, null, 2);
 }
+function addIngredientRow() {
+
+  const row =
+    document.createElement('div');
+
+  row.className =
+    'ingredient-row';
+
+  row.innerHTML = `
+
+    <input
+      class="ingredient-name"
+      placeholder="Ingredient Name">
+
+    <input
+      class="ingredient-amount"
+      type="number"
+      step="0.01"
+      placeholder="Amount">
+
+    <select
+      class="ingredient-unit">
+
+      <option value="g">
+        g
+      </option>
+
+    </select>
+
+  `;
+
+  ingredientSection.appendChild(row);
+
+}
+
+document.addEventListener(
+  'input',
+  event => {
+
+    if (
+      event.target.classList.contains(
+        'ingredient-name'
+      ) ||
+      event.target.classList.contains(
+        'ingredient-amount'
+      )
+    ) {
+
+      calculateFormula();
+
+    }
+
+  }
+);
+
+
