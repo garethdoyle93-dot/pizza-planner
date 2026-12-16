@@ -715,7 +715,7 @@ function addIngredientRow() {
     
       </select>
     
-    `;
+   `;
 
   ingredientSection.appendChild(row);
 
