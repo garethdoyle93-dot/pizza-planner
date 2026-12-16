@@ -224,3 +224,7 @@ button:hover {
   border-radius: 8px;
   background: white;
 }
+
+#formula-preview p {
+  margin: 6px 0;
+}
