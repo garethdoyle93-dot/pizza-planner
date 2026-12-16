@@ -360,20 +360,13 @@
           <input
             class="ingredient-amount"
             type="number"
+            step="0.01"
             placeholder="Amount">
       
           <select
             class="ingredient-unit">
       
             <option value="g">g</option>
-      
-            <option value="tsp">
-              tsp
-            </option>
-      
-            <option value="tbsp">
-              tbsp
-            </option>
       
           </select>
       
@@ -388,6 +381,47 @@
         Add Ingredient
       
       </button>
+      
+      <h3>Calculated Formula</h3>
+
+      <div id="formula-preview">
+      
+        <p>
+          Hydration:
+          <span id="formula-hydration">
+            --
+          </span>
+        </p>
+      
+        <p>
+          Salt:
+          <span id="formula-salt">
+            --
+          </span>
+        </p>
+      
+        <p>
+          Sugar:
+          <span id="formula-sugar">
+            --
+          </span>
+        </p>
+      
+        <p>
+          Oil:
+          <span id="formula-oil">
+            --
+          </span>
+        </p>
+      
+        <p>
+          Yeast:
+          <span id="formula-yeast">
+            --
+          </span>
+        </p>
+      
+      </div>
     
       <div id="pizza-ball-weights">
 
