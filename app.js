@@ -118,7 +118,7 @@ function updateBuilderStyles() {
   
   }
 
-function () {
+function updateLibraryStyles() {
 
       const category =
         libraryCategory.value;
