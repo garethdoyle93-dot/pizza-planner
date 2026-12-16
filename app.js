@@ -35,6 +35,7 @@ const formulaSalt = document.querySelector('#formula-salt');
 const formulaSugar = document.querySelector('#formula-sugar');
 const formulaOil = document.querySelector('#formula-oil');
 const formulaYeast = document.querySelector('#formula-yeast');
+const pizzaSizeField = document.querySelector('#pizza-size-field');
 
 let recipes = [];
 
@@ -75,12 +76,12 @@ function updateCategoryFields() {
     if (category === 'bread') {
   
       yieldField.hidden = false;
-      pizzaBallWeights.hidden = true;
+      pizzaSizeField.hidden = true;
   
     } else {
   
       yieldField.hidden = true;
-      pizzaBallWeights.hidden = false;
+      pizzaSizeField.hidden = false;
   
     }
   
