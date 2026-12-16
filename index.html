@@ -234,48 +234,58 @@
           Author / Creator
           <input id="builder-author" type="text">
         </label>
-        <label id="yield-field">
-          <label>
-            Yield Unit
+       <h3>Recipe Yield</h3>
+
+          <div id="yield-field" class="fields">
           
-            <select id="builder-yield-unit">
+            <label>
           
-              <option value="pizza">
-                Pizza
-              </option>
+              Count
           
-              <option value="dough-ball">
-                Dough Ball
-              </option>
+              <input
+                id="builder-yield-count"
+                type="number">
           
-              <option value="roll">
-                Roll
-              </option>
+            </label>
           
-              <option value="loaf">
-                Loaf
-              </option>
+            <label>
           
-            </select>
+              Unit
           
-          </label>
+              <select id="builder-yield-unit">
           
-          <label id="pizza-size-field">
+                <option value="pizza">
+                  Pizza
+                </option>
           
-            Pizza Size
+                <option value="dough-ball">
+                  Dough Ball
+                </option>
           
-            <input
-              id="builder-pizza-size"
-              type="number"
-              placeholder="12">
+                <option value="roll">
+                  Roll
+                </option>
           
-          </label>
-          Yield Count
-          <input id="builder-yield" type="number">
-          <span class="hint">
-            Number of dough balls or rolls produced
-          </span>
-        </label>
+                <option value="loaf">
+                  Loaf
+                </option>
+          
+              </select>
+          
+            </label>
+          
+            <label id="pizza-size-field">
+          
+              Pizza Size
+          
+              <input
+                id="builder-pizza-size"
+                type="number"
+                placeholder="12">
+          
+            </label>
+          
+          </div>
     
         <label>
           Category *
