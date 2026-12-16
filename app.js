@@ -818,24 +818,5 @@ document.addEventListener(
 
   }
 );
-document.addEventListener(
-  'input',
-  event => {
-
-    if (
-      event.target.classList.contains(
-        'ingredient-name'
-      ) ||
-      event.target.classList.contains(
-        'ingredient-amount'
-      )
-    ) {
-
-      calculateFormula();
-
-    }
-
-  }
-);
 
 
