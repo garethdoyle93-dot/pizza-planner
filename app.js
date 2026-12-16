@@ -74,21 +74,16 @@ function updateCategoryFields() {
       builderCategory.value;
   
     if (category === 'bread') {
-  
-      yieldField.hidden = false;
-      pizzaSizeField.hidden = true;
-  
-    } else {
-  
-      yieldField.hidden = true;
-      pizzaSizeField.hidden = false;
-  
-    } else {
-    
-      yieldField.hidden = false;
-      pizzaSizeField.hidden = false;
-    
-    }
+
+        yieldField.hidden = false;
+        pizzaSizeField.hidden = true;
+      
+      } else {
+      
+        yieldField.hidden = false;
+        pizzaSizeField.hidden = false;
+      
+      }
   
   }
 
