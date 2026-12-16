@@ -664,26 +664,58 @@ function addIngredientRow() {
 
   row.innerHTML = `
 
-    <input
-      class="ingredient-name"
-      placeholder="Ingredient Name">
-
-    <input
-      class="ingredient-amount"
-      type="number"
-      step="0.01"
-      placeholder="Amount">
-
-    <select
-      class="ingredient-unit">
-
-      <option value="g">
-        g
-      </option>
-
-    </select>
-
-  `;
+      <select class="ingredient-type">
+    
+        <option value="flour">
+          Flour
+        </option>
+    
+        <option value="water">
+          Water
+        </option>
+    
+        <option value="salt">
+          Salt
+        </option>
+    
+        <option value="sugar">
+          Sugar
+        </option>
+    
+        <option value="oil">
+          Oil
+        </option>
+    
+        <option value="yeast">
+          Yeast
+        </option>
+    
+        <option value="other">
+          Other
+        </option>
+    
+      </select>
+    
+      <input
+        class="ingredient-name"
+        placeholder="Ingredient Name">
+    
+      <input
+        class="ingredient-amount"
+        type="number"
+        step="0.01"
+        placeholder="Amount">
+    
+      <select
+        class="ingredient-unit">
+    
+        <option value="g">
+          g
+        </option>
+    
+      </select>
+    
+    `;
 
   ingredientSection.appendChild(row);
 
@@ -704,11 +736,10 @@ function calculateFormula() {
 
   rows.forEach(row => {
 
-    const name =
-      row
-        .querySelector('.ingredient-name')
-        .value
-        .toLowerCase();
+    const type =
+      row.querySelector(
+        '.ingredient-type'
+      ).value;
 
     const amount =
       Number(
@@ -717,22 +748,22 @@ function calculateFormula() {
           .value
       ) || 0;
 
-    if (name.includes('flour'))
+    if (type === 'flour')
       flour += amount;
-
-    if (name.includes('water'))
+    
+    if (type === 'water')
       water += amount;
-
-    if (name.includes('salt'))
+    
+    if (type === 'salt')
       salt += amount;
-
-    if (name.includes('sugar'))
+    
+    if (type === 'sugar')
       sugar += amount;
-
-    if (name.includes('oil'))
+    
+    if (type === 'oil')
       oil += amount;
-
-    if (name.includes('yeast'))
+    
+    if (type === 'yeast')
       yeast += amount;
 
   });
