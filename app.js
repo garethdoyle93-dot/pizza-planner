@@ -83,6 +83,11 @@ function updateCategoryFields() {
       yieldField.hidden = true;
       pizzaSizeField.hidden = false;
   
+    } else {
+    
+      yieldField.hidden = false;
+      pizzaSizeField.hidden = false;
+    
     }
   
   }
