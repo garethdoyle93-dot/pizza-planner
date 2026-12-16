@@ -347,36 +347,47 @@
     
       </div>
     
-      <h3>Dough Formula</h3>
-    
-      <div class="fields">
-    
-        <label>
-          Hydration % *
-          <input id="builder-hydration" type="number" step="0.1">
-        </label>
-    
-        <label>
-          Salt % *
-          <input id="builder-salt" type="number" step="0.1">
-        </label>
-    
-        <label>
-          Sugar %
-          <input id="builder-sugar" type="number" step="0.1">
-        </label>
-    
-        <label>
-          Oil %
-          <input id="builder-oil" type="number" step="0.1">
-        </label>
-    
-        <label>
-          Instant Yeast % *
-          <input id="builder-yeast" type="number" step="0.01">
-        </label>
-    
+      <h3>Ingredients</h3>
+
+      <div id="ingredient-section">
+      
+        <div class="ingredient-row">
+      
+          <input
+            class="ingredient-name"
+            placeholder="Ingredient">
+      
+          <input
+            class="ingredient-amount"
+            type="number"
+            placeholder="Amount">
+      
+          <select
+            class="ingredient-unit">
+      
+            <option value="g">g</option>
+      
+            <option value="tsp">
+              tsp
+            </option>
+      
+            <option value="tbsp">
+              tbsp
+            </option>
+      
+          </select>
+      
+        </div>
+      
       </div>
+      
+      <button
+        type="button"
+        id="add-ingredient">
+      
+        Add Ingredient
+      
+      </button>
     
       <div id="pizza-ball-weights">
 
